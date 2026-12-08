@@ -1,0 +1,7 @@
+/target
+/data
+/engine/build
+/engine/dump
+*.db
+*.pdb
+.env

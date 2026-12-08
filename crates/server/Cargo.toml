@@ -1,0 +1,4 @@
+[package]
+name = "odyssey-server"
+version.workspace = true
+edition.workspace = true

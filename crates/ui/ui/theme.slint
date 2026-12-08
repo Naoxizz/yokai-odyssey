@@ -1,0 +1,49 @@
+import { Button, HorizontalBox, VerticalBox } from "std-widgets.slint";
+
+export global Palette {
+    out property <color> bg: #0D0A17;
+    out property <color> sidebar: #14102A;
+    out property <color> panel: #1B1533;
+    out property <color> accent: #A78BFA;
+    out property <color> accent-2: #2DD4BF;
+    out property <color> text: #EDE9FE;
+    out property <color> dim: #8B84A8;
+    out property <length> radius: 12px;
+}
+
+export component Card inherits Rectangle {
+    in property <string> title;
+    in property <bool> installed;
+    callback clicked();
+    callback play-online();
+
+    height: 92px;
+    border-radius: Palette.radius;
+    background: Palette.panel;
+
+    HorizontalBox {
+        padding: 18px;
+        VerticalBox {
+            alignment: center;
+            Text {
+                text: root.title;
+                color: Palette.text;
+                font-size: 19px;
+                font-weight: 700;
+                overflow: elide;
+            }
+            Text {
+                text: root.installed ? "Installé" : "Non installé";
+                color: Palette.dim;
+                font-size: 12px;
+            }
+        }
+        Rectangle { horizontal-stretch: 1; }
+        HorizontalBox {
+            alignment: center;
+            spacing: 10px;
+            Button { text: "Jouer"; clicked => { root.clicked(); } }
+            Button { text: "En ligne"; clicked => { root.play-online(); } }
+        }
+    }
+}

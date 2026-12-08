@@ -1,0 +1,20 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "type": "lldb",
+            "request": "launch",
+            "name": "YOKAI ODYSSEY (debug)",
+            "cargo": {
+                "args": [
+                    "build",
+                    "-p",
+                    "odyssey-ui",
+                    "--bin",
+                    "yokai-odyssey"
+                ]
+            },
+            "cwd": "${workspaceFolder}"
+        }
+    ]
+}

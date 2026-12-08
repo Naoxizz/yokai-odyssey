@@ -1,0 +1,18 @@
+[package]
+name = "odyssey-ui"
+version.workspace = true
+edition.workspace = true
+
+[[bin]]
+name = "yokai-odyssey"
+path = "src/main.rs"
+
+[dependencies]
+odyssey-core = { path = "../core" }
+slint = "1.8"
+tokio = { version = "1", features = ["full"] }
+anyhow = "1"
+rfd = { version = "0.15", features = ["tokio"] }
+
+[build-dependencies]
+slint-build = "1.8"
