@@ -5,3 +5,6 @@
 *.db
 *.pdb
 .env
+/work
+/tools
+/engine
